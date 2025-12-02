@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Goals
+  calorieGoal Int     @default(2000)
+  proteinGoal Int     @default(150)
+  carbsGoal   Int     @default(250)
+  fatGoal     Int     @default(70)
+
+  // Subscription
+  subscriptionTier SubscriptionTier @default(FREE)
+
+  history FoodHistory[]
+}
+
+enum SubscriptionTier {
+  FREE
+  ENHANCED
+  PREMIUM
+}
+
+model Food {
+  id          String   @id @default(uuid())
+  name        String
+  calories    Int
+  protein     Float
+  carbs       Float
+  fat         Float
+  servingSize String   @default("100g")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  history FoodHistory[]
+}
+
+model FoodHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  foodId    String
+  date      DateTime @default(now())
+  quantity  Float    @default(1.0) // Multiplier of serving size
+  mealType  String   @default("SNACK") // BREAKFAST, LUNCH, DINNER, SNACK
+
+  user User @relation(fields: [userId], references: [id])
+  food Food @relation(fields: [foodId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
