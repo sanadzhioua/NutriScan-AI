@@ -11,5 +11,4 @@ NutriScan AI is an intelligent application that automatically analyzes meals fro
 - **Backend**: Node.js / Python (FastAPI/Flask)
 - **Frontend**: React / Next.js
 - **Database**: MongoDB / PostgreSQL
-## 📸 Screenshots
-*(Add screenshots of your app here later)*
+
